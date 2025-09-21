@@ -1,61 +1,67 @@
-const galaxyBackground = document.querySelector('.galaxy-background');
-
-document.addEventListener('mousemove', (e) => {
-    const mouseX = e.clientX;
-    const mouseY = e.clientY;
-
-   
-    const normalizedX = mouseX / window.innerWidth;
-    const normalizedY = mouseY / window.innerHeight;
-
-  
-    const hue1 = (normalizedX * 360 + normalizedY * 180) % 360; 
-    const hue2 = ((normalizedX * 360 * 0.5) + (normalizedY * 360 * 1.5) + 90) % 360; 
-    const hue3 = ((normalizedX * 360 * 1.2) + (normalizedY * 360 * 0.8) + 180) % 360; 
-
-    const saturation = 90 + (normalizedX * 10); 
-    const lightness = 60 + (normalizedY * 10);
-
-    const color1 = `hsl(${hue1}, ${saturation}%, ${lightness}%, 0.7)`; 
-    const color2 = `hsl(${hue2}, ${saturation}%, ${lightness * 0.8}%, 0.5)`; 
-    const color3 = `hsl(${hue3}, ${saturation * 0.7}%, ${lightness * 0.6}%, 0.3)`; 
-
-    const starDensity = 0.005; 
-    let stars = '';
-    for (let i = 0; i < 100; i++) { 
-        const starX = Math.random() * window.innerWidth;
-        const starY = Math.random() * window.innerHeight;
-        const starSize = Math.random() * 2 + 0.5; 
-        const starBrightness = Math.random() * 0.8 + 0.2; 
-        stars += `radial-gradient(circle at ${starX}px ${starY}px, rgba(255, 255, 255, ${starBrightness}) 0%, rgba(255, 255, 255, 0) ${starSize}px),`;
+const quotes = [
+    {
+        quote: "A única maneira de fazer um excelente trabalho é amar o que você faz.",
+        author: "Steve Jobs"
+    },
+    {
+        quote: "A imaginação é mais importante que o conhecimento.",
+        author: "Albert Einstein"
+    },
+    {
+        quote: "Não espere. O tempo nunca será 'perfeito'.",
+        author: "Napoleon Hill"
+    },
+    {
+        quote: "O sucesso não é o final, o fracasso não é fatal: é a coragem de continuar que conta.",
+        author: "Winston Churchill"
+    },
+    {
+        quote: "A melhor maneira de prever o futuro é criá-lo.",
+        author: "Peter Drucker"
+    },
+    {
+        quote: "Seja a mudança que você deseja ver no mundo.",
+        author: "Mahatma Gandhi"
+    },
+    {
+        quote: "A vida é o que acontece enquanto você está ocupado fazendo outros planos.",
+        author: "John Lennon"
+    },
+    {
+        quote: "É em nossos momentos mais sombrios que devemos focar para ver a luz.",
+        author: "Aristóteles Onassis"
+    },
+    {
+        quote: "Você nunca é velho demais para definir outro objetivo ou sonhar um novo sonho.",
+        author: "C.S. Lewis"
+    },
+    {
+        quote: "Acredite que você pode e você estará no meio do caminho.",
+        author: "Theodore Roosevelt"
     }
+];
+
+const quoteText = document.getElementById('quote-text');
+const quoteAuthor = document.getElementById('quote-author');
+const generateBtn = document.getElementById('generate-btn');
+const twitterBtn = document.getElementById('twitter-btn');
+
+function generateQuote() {
+    
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    const randomQuote = quotes[randomIndex];
 
   
-    const mainGradient = `
-        radial-gradient(circle at ${mouseX}px ${mouseY}px,
-            ${color1} 0%,
-            transparent 15%),
-        radial-gradient(circle at ${mouseX * 0.9 + 50}px ${mouseY * 1.1 - 30}px, 
-            ${color2} 0%,
-            transparent 25%),
-        radial-gradient(circle at ${mouseX * 1.1 - 70}px ${mouseY * 0.9 + 40}px,
-            ${color3} 0%,
-            transparent 35%)
-    `;
+    quoteText.textContent = randomQuote.quote;
+    quoteAuthor.textContent = ` ${randomQuote.author}`;
+
+  
+    const tweetUrl = `https://twitter.com/intent/tweet?text="${randomQuote.quote}" - ${randomQuote.author}`;
+    twitterBtn.setAttribute('href', tweetUrl);
+}
 
 
-    galaxyBackground.style.background = `
-        ${stars}
-        ${mainGradient},
-        radial-gradient(circle at 50% 50%, #1a0033 0%, #000000 70%) 
-    `;
-});
+generateBtn.addEventListener('click', generateQuote);
 
-document.addEventListener('DOMContentLoaded', () => {
 
-    const initialEvent = new MouseEvent('mousemove', {
-        clientX: window.innerWidth / 2,
-        clientY: window.innerHeight / 2
-    });
-    document.dispatchEvent(initialEvent);
-});
+generateQuote();

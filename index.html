@@ -1,13 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galáxia Cromática</title>
+    <title>Gerador de Citações</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-    <div class="galaxy-background"></div>
+    <div class="container">
+        <h1>Gerador de Citações</h1>
+        <div class="quote-box">
+            <p class="quote-text" id="quote-text">"A vida é o que acontece enquanto você está ocupado fazendo outros planos."</p>
+            <p class="quote-author" id="quote-author"> John Lennon</p>
+        </div>
+        <div class="buttons">
+            <button class="generate-btn" id="generate-btn">
+                <i class="fas fa-sync-alt"></i> Gerar Nova Citação
+            </button>
+            <a href="#" target="_blank" class="twitter-btn" id="twitter-btn">
+                <i class="fab fa-twitter"></i> Compartilhar no Twitter
+            </a>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
